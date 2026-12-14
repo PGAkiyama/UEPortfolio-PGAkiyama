@@ -20,6 +20,8 @@ AMySwitch::AMySwitch()
 	BoxCollision->SetupAttachment(RootComponent);
 	BoxCollision->SetGenerateOverlapEvents(true);
 	BoxCollision->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+
+	LineBatcher = CreateDefaultSubobject<ULineBatchComponent>(TEXT("LineBatcher"));
 }
 
 // Called when the game starts or when spawned
@@ -37,6 +39,36 @@ void AMySwitch::BeginPlay()
 void AMySwitch::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	IMyIntaractableInterface* Interactable = Cast<IMyIntaractableInterface>(TargetActor);
+
+	if (Interactable)
+	{
+		if (Interactable->GetIsMoving())
+		{
+			LineBatcher->Flush();
+
+			LineBatcher->DrawLine(
+				GetActorLocation(),
+				TargetActor->GetActorLocation(),
+				FLinearColor::Green,
+				SDPG_World,
+				3.0f,
+				-1.0f
+			);
+
+			bIsDrawing = true;
+		}
+		else
+		{
+
+			if (bIsDrawing)
+			{
+				LineBatcher->Flush();
+				bIsDrawing = false;
+			}
+		}
+	}
 
 }
 
@@ -63,5 +95,10 @@ void AMySwitch::OnBeginOverlap(
 	{
 		Interactable->Interact();
 	}
+}
+
+void AMySwitch::DrawConnectingLine()
+{
+
 }
 

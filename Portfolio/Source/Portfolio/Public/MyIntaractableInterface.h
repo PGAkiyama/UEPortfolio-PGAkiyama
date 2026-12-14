@@ -26,4 +26,7 @@ public:
 	UFUNCTION()
 	virtual void Interact() = 0;
 
+	UFUNCTION()
+	virtual bool GetIsMoving() = 0;
+
 };

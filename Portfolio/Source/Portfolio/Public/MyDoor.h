@@ -39,4 +39,7 @@ public:
 	UFUNCTION()
 	void Interact() override;
 
+	UFUNCTION()
+	bool GetIsMoving() override;
+
 };

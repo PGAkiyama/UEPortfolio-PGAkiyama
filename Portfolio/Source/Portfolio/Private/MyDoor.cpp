@@ -43,7 +43,7 @@ void AMyDoor::Tick(float DeltaTime)
 		AddActorWorldOffset(FVector(0, 0, 1.0f));
 	}
 
-	if (GetActorLocation().Z > TargetPositionZ)
+	if (GetActorLocation().Z >= TargetPositionZ)
 	{
 		FVector Location = GetActorLocation();
 		Location.Z = TargetPositionZ;
@@ -56,4 +56,9 @@ void AMyDoor::Tick(float DeltaTime)
 void AMyDoor::Interact()
 {
 	bIsMoving = true;
+}
+
+bool AMyDoor::GetIsMoving()
+{
+	return bIsMoving;
 }
