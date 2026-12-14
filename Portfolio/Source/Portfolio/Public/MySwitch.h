@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Components/BoxComponent.h"
+#include "Components/LineBatchComponent.h"
 #include "MyIntaractableInterface.h"
 #include "MySwitch.generated.h"
 
@@ -37,6 +38,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<USceneComponent> DefaultSceneRoot;
 
+	UPROPERTY(VisibleDefaultsOnly, Category = "Components")
+	TObjectPtr<ULineBatchComponent> LineBatcher;
+
 	UFUNCTION()
 	void OnBeginOverlap(
 		UPrimitiveComponent* OverlappedComponent,
@@ -46,5 +50,13 @@ public:
 		bool bFromSweep,
 		const FHitResult& SweepResult
 	);
+
+private:
+
+	UPROPERTY()
+	bool bIsDrawing = false;
+
+	UFUNCTION()
+	void DrawConnectingLine();
 
 };
